@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>HireMatch – Sign in</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main id="authView" class="auth-shell">
+    <section class="auth-panel" aria-labelledby="authTitle">
+      <a class="brand auth-brand" href="/" aria-label="HireMatch home">Hire<span>Match</span></a>
+      <div class="auth-copy">
+        <span class="eyebrow">Career intelligence</span>
+        <h1 id="authTitle">Know where you fit—and what you can earn.</h1>
+        <p>Turn your experience into a clear shortlist of roles, companies, and realistic salary ranges.</p>
+        <div class="proof-row" aria-label="HireMatch benefits">
+          <span><b>1</b> Profile analysis</span>
+          <span><b>4</b> Role matches</span>
+          <span><b>24h</b> Market context</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="signin-panel">
+      <div class="signin-box">
+        <button id="authThemeBtn" class="icon-button" type="button" aria-label="Switch appearance" title="Switch appearance"><span id="authThemeIcon">☾</span></button>
+        <div class="signin-heading">
+          <span class="eyebrow">Welcome to HireMatch</span>
+          <h2>Sign in to your workspace</h2>
+          <p>Enter your details to continue to your career analysis.</p>
+        </div>
+        <form id="signinForm" novalidate>
+          <label for="signinName">Full name <span>(optional)</span></label>
+          <input id="signinName" name="name" autocomplete="name" placeholder="Alex Morgan">
+          <label for="signinEmail">Work or personal email</label>
+          <input id="signinEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="alex@company.com" required>
+          <button id="signinBtn" class="primary signin-button" type="submit">Continue to HireMatch <span aria-hidden="true">→</span></button>
+          <div class="err" id="signinErr" role="alert"></div>
+        </form>
+        <p class="auth-disclaimer">Demo sign-in: this session stays in your browser and server session. No password or payment is required.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="appView" class="wrap" hidden>
+    <nav>
+      <div class="brand">Hire<span>Match</span></div>
+      <div class="nav-actions">
+        <span id="userGreeting" class="user-greeting"></span>
+        <button id="themeBtn" class="theme" type="button" aria-label="Switch light or dark mode" title="Switch theme"><span id="themeIcon">☾</span></button>
+        <button id="signoutBtn" class="signout" type="button">Sign out</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">AI career match</span>
+      <h1>Find out which companies will <em>hire you</em> and what you can earn.</h1>
+      <p class="sub">Paste your resume and projects. HireMatch maps your experience to real roles, company types, and a realistic salary range.</p>
+    </header>
+
+    <div class="steps">
+      <div><span>01</span><b>Paste</b><small>Resume and projects</small></div>
+      <div><span>02</span><b>Analyze</b><small>AI scans your profile</small></div>
+      <div><span>03</span><b>Match</b><small>Roles and salary range</small></div>
+    </div>
+
+    <div class="card analysis-card">
+      <div class="card-heading"><span class="eyebrow">Your profile</span><h2>Analysis details</h2></div>
+      <label for="resume">Resume</label>
+      <textarea id="resume" placeholder="Paste your resume text here: education, work experience, skills…"></textarea>
+      <label for="projects">Projects <span>(optional)</span></label>
+      <textarea id="projects" class="short" placeholder="Describe your projects, links, results, tech used…"></textarea>
+      <div class="row">
+        <div><label for="country">Country / city</label><input id="country" placeholder="e.g. India, Bangalore"></div>
+        <div><label for="cur">Salary currency</label><select id="cur"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AED</option></select></div>
+      </div>
+      <label for="goal">Target role <span>(optional)</span></label>
+      <input id="goal" placeholder="e.g. Backend developer, Data analyst">
+      <button id="go" class="primary">Analyze my profile <span aria-hidden="true">→</span></button>
+      <div class="hint">Your text is sent to the server and Gemini only to produce this analysis. Estimates are guidance, not guarantees.</div>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+
+    <section id="out" aria-live="polite">
+      <div class="card salary-card">
+        <div class="muted">Estimated annual salary range</div>
+        <div class="big" id="sal"></div>
+        <div id="salnote" class="muted"></div>
+        <div class="lvl"><b id="lvl"></b></div>
+        <div class="chips" id="skills"></div>
+      </div>
+      <h2>Best-fit roles &amp; companies</h2>
+      <div id="jobs"></div>
+      <div class="card"><b>Your strengths</b><ul id="str"></ul></div>
+      <div class="card"><b>Gaps to close for higher pay</b><ul id="gap"></ul></div>
+    </section>
+    <footer>© HireMatch · Salary figures are AI estimates based on general market knowledge.</footer>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="badge">PRO</div>
+      <h2 id="mt">Unlock dark mode</h2>
+      <p class="muted">Switching between light and dark mode is a Pro feature. Subscribe to unlock it.</p>
+      <div class="price">$9<span>/month</span></div>
+      <ul class="perks"><li>Dark and light mode switching</li><li>Your theme choice is remembered</li><li>Early access to new features</li></ul>
+      <button id="subBtn" class="primary">Subscribe</button>
+      <div class="hint" id="demoNote"></div>
+      <div class="err" id="subErr"></div>
+    </div>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
