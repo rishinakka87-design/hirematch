@@ -6,12 +6,16 @@ import re
 from collections import defaultdict
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, redirect, request, send_from_directory, session
+from flask import Flask, jsonify, redirect, request, send_from_directory, session, render_templates
 
 load_dotenv()
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 app.secret_key = os.getenv("SECRET_KEY", "dev-only-change-me")
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 MODEL = os.getenv("MODEL", "gemini-3.5-flash-lite")
 STRIPE_KEY = os.getenv("STRIPE_SECRET_KEY")
